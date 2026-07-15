@@ -474,3 +474,5 @@ class BottleViewer {
         }
     }
 }
+
+window.BottleViewer = BottleViewer;
