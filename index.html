@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bolly — Knock Out Flakes | Premium Haircare</title>
+    <meta name="description" content="Discover bolly Clarify Shampoo. Experience our premium 3D bottle customizer, nourishing ingredients, and root-to-shine care. Recreate your hair health.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js and GSAP via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Premium Interactive Ambient Background Noise & Grid -->
+    <div class="bg-overlay-grid"></div>
+    <div class="bg-ambient-glow"></div>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Graphical Logo -->
+            <a href="#" class="logo-wrapper" aria-label="Bolly Home">
+                <svg class="logo-svg" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Shampoo Drop/Follicle Premium Icon -->
+                    <path d="M25 10C25 10 37 24 37 32C37 38.6274 31.6274 44 25 44C18.3726 44 13 38.6274 13 32C13 24 25 10 25 10Z" fill="#7452e2"/>
+                    <path d="M25 24C25 24 30 30 30 34C30 36.7614 27.7614 39 25 39C22.2386 39 20 36.7614 20 34C20 30 25 24 25 24Z" fill="#d4f84c"/>
+                    <!-- Typography Logo -->
+                    <text x="48" y="37" font-family="'Outfit', sans-serif" font-weight="900" font-size="32" font-style="italic" fill="#13101c" letter-spacing="-1.5">bolly</text>
+                </svg>
+            </a>
+
+            <!-- Central Pill Menu -->
+            <nav class="nav-pill">
+                <div class="nav-links">
+                    <div class="nav-item has-dropdown">
+                        <a href="#shop" class="nav-link">Shop <span class="chevron-down"></span></a>
+                        <div class="dropdown-menu">
+                            <a href="#customizer">3D Formula Builder</a>
+                            <a href="#ingredients">Ingredients Spotlight</a>
+                            <a href="#shampoo">Clarify Shampoo</a>
+                            <a href="#giftsets">Signature Gift Sets</a>
+                        </div>
+                    </div>
+                    <a href="#ingredients" class="nav-link">About</a>
+                    <a href="#reviews" class="nav-link">Blog</a>
+                    <a href="#contact" class="nav-link">Contact Us</a>
+                </div>
+            </nav>
+
+            <!-- Cart Section -->
+            <div class="header-right">
+                <span class="cart-label">Cart</span>
+                <button class="cart-btn" id="cartToggleBtn" aria-label="Open Shopping Cart">
+                    <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartBadgeCount">0</span>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Main Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Slide-over Menu -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <nav class="mobile-nav">
+            <a href="#shop" class="mobile-nav-link">Shop Formula</a>
+            <a href="#ingredients" class="mobile-nav-link">Ingredients</a>
+            <a href="#shampoo" class="mobile-nav-link">Clarify Shampoo</a>
+            <a href="#customizer" class="mobile-nav-link">Customize</a>
+            <a href="#giftsets" class="mobile-nav-link">Gift Sets</a>
+            <a href="#contact" class="mobile-nav-link">Contact Us</a>
+        </nav>
+    </div>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+                <!-- Left Content: Headline -->
+                <div class="hero-left">
+                    <div class="badge-wrapper">
+                        <span class="badge-text">FROM ROOT</span>
+                        <span class="badge-pill">TO SHINE</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span>KNOCK</span>
+                        <span>OUT</span>
+                        <span>FLAKES</span>
+                    </h1>
+                </div>
+
+                <!-- Center Content: 3D Canvas -->
+                <div class="hero-center">
+                    <!-- Background Accent Circle -->
+                    <div class="accent-circle-back"></div>
+                    <div class="canvas-container" id="bottle3dCanvasContainer">
+                        <!-- Canvas will be dynamically appended here by Three.js -->
+                    </div>
+                    <!-- Instruction Tip for interaction -->
+                    <div class="interaction-tip">
+                        <svg class="mouse-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="2" width="14" height="20" rx="7" ry="7"></rect>
+                            <line x1="12" y1="6" x2="12" y2="10"></line>
+                        </svg>
+                        <span>Drag to rotate in 3D</span>
+                    </div>
+                </div>
+
+                <!-- Right Content: Description & Button -->
+                <div class="hero-right">
+                    <p class="hero-desc">
+                        Journey in to the wonderful world of shampoo. Infused with natural botanicals to cleanse, hydrate, and restore balance.
+                    </p>
+                    <div class="explore-btn-wrapper">
+                        <a href="#customizer" class="explore-btn">
+                            <span class="btn-text">EXPLORE MORE</span>
+                            <span class="btn-arrow-circle">
+                                <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Ingredients Spotlight (Interactive) -->
+        <section class="ingredients-section" id="ingredients">
+            <div class="section-header">
+                <span class="section-subtitle">THE BOTANICAL COMPLEX</span>
+                <h2 class="section-title">Clean Ingredients, Real Results</h2>
+            </div>
+            
+            <div class="ingredients-container">
+                <div class="ingredients-grid">
+                    <!-- Card 1 -->
+                    <div class="ingredient-card active reveal-element" data-ingredient="tea-tree" data-color="#7452e2">
+                        <div class="ing-icon">🌿</div>
+                        <h3 class="ing-name">Tea Tree Oil</h3>
+                        <p class="ing-desc">Natural purifying agent that targets flakes, soothes itchy scalps, and balances sebum production without drying.</p>
+                        <span class="ing-benefit">Active: 2.5% Purifying Concentrate</span>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="ingredient-card reveal-element" data-ingredient="aloe-vera" data-color="#3d85c6">
+                        <div class="ing-icon">🌱</div>
+                        <h3 class="ing-name">Organic Aloe</h3>
+                        <p class="ing-desc">Soothes irritation and creates an ultra-hydrating barrier on your scalp to keep roots calm and moisturized.</p>
+                        <span class="ing-benefit">Active: 10% Soothing Extract</span>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="ingredient-card reveal-element" data-ingredient="argan-oil" data-color="#e06666">
+                        <div class="ing-icon">🌰</div>
+                        <h3 class="ing-name">Moroccan Argan</h3>
+                        <p class="ing-desc">Rich in Vitamin E and essential fatty acids, it penetrates deep into hair strands to repair split ends and add high gloss.</p>
+                        <span class="ing-benefit">Active: 100% Cold-Pressed</span>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="ingredient-card reveal-element" data-ingredient="menthol" data-color="#073763">
+                        <div class="ing-icon">❄️</div>
+                        <h3 class="ing-name">Cooling Menthol</h3>
+                        <p class="ing-desc">Delivers an immediate cooling sensation, stimulating blood flow to follicles for refreshed and energized hair growth.</p>
+                        <span class="ing-benefit">Active: Refreshing Cryo-Complex</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2.5: Clarify Shampoo Detailed Showcase -->
+        <section class="shampoo-section" id="shampoo">
+            <div class="shampoo-container">
+                <div class="shampoo-grid">
+                    <!-- Left: Premium Details Card -->
+                    <div class="shampoo-details-card reveal-element">
+                        <div class="shampoo-badge">SIGNATURE SHAMPOO</div>
+                        <h3 class="shampoo-detail-title">Clarify Shampoo</h3>
+                        <p class="shampoo-detail-desc">Our flagship clarifying formula engineered to strip away styling build-up, hard-water minerals, and excess sebum while restoring scalp vitality.</p>
+                        
+                        <div class="shampoo-metrics">
+                            <div class="metric-item">
+                                <span class="metric-val">pH 5.5</span>
+                                <span class="metric-lbl">Clinically Balanced</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-val">100%</span>
+                                <span class="metric-lbl">Biodegradable</span>
+                            </div>
+                        </div>
+
+                        <ul class="shampoo-bullets">
+                            <li><strong>Anti-Fungal Complex:</strong> Actively eliminates dandruff triggers at the root.</li>
+                            <li><strong>Scalp Barrier Protection:</strong> Retains essential moisture locks.</li>
+                            <li><strong>Clarifying Surfactants:</strong> Rich coconut-derived lather that rinses clean.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Right: Aesthetic Info Block & Action -->
+                    <div class="shampoo-info-block reveal-element">
+                        <span class="info-subtitle">FORMULATION SCIENCE</span>
+                        <h2 class="info-title">Why Clarify with bolly?</h2>
+                        <p class="info-desc">Unlike traditional harsh clarifying shampoos that leave hair feeling dry and brittle like straw, our premium botanical shampoo uses cold-pressed Moroccan Argan oil and Organic Aloe Vera to replenish moisture levels instantly as it cleanses.</p>
+                        
+                        <div class="shampoo-price-tag">
+                            <span class="price-lbl">Retail Price:</span>
+                            <span class="price-val">₹2,499.00</span>
+                        </div>
+
+                        <div class="shampoo-actions">
+                            <a href="#customizer" class="shampoo-btn-primary">CUSTOMIZE YOUR BOTTLE</a>
+                            <a href="#ingredients" class="shampoo-btn-secondary">LEARN MORE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Customizer Studio -->
+        <section class="customizer-section" id="customizer">
+            <div class="customizer-container">
+                <!-- Customizer Canvas Viewport (Sticky-like left side) -->
+                <div class="customizer-viewport reveal-element">
+                    <div class="customizer-canvas-frame">
+                        <div class="canvas-3d-custom-target" id="customizerCanvasTarget"></div>
+                        <div class="viewport-badge">Live Customizer Studio</div>
+                    </div>
+                </div>
+
+                <!-- Customizer Control Panel -->
+                <div class="customizer-panel reveal-element">
+                    <span class="panel-subtitle">LABORATORY EXPERIMENT</span>
+                    <h2 class="panel-title">Formulate Your Signature Blend</h2>
+                    <p class="panel-desc">Customize the color, cap finish, and personalized text on the bottle. Watch your formula update live in real-time 3D.</p>
+
+                    <!-- Control 1: Hair Type (Updates bottle subtitle text) -->
+                    <div class="control-group">
+                        <label class="control-label">1. Choose Hair Target</label>
+                        <div class="hair-type-options">
+                            <button class="custom-option-btn active" data-type="Clarify" data-benefit="Target: Anti-Dandruff & Flake Control">Clarify</button>
+                            <button class="custom-option-btn" data-type="Volumize" data-benefit="Target: Body & Thickness Booster">Volumize</button>
+                            <button class="custom-option-btn" data-type="Hydrate" data-benefit="Target: Deep Moisture & Dryness Relief">Hydrate</button>
+                            <button class="custom-option-btn" data-type="Repair" data-benefit="Target: Damage & Split-End Restoring">Repair</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 2: Bottle Color -->
+                    <div class="control-group">
+                        <label class="control-label">2. Select Bottle Color</label>
+                        <div class="color-options">
+                            <button class="color-option-btn active" style="background: #7452e2;" data-hex="#7452e2" data-name="Bolly Purple" aria-label="Bolly Purple"></button>
+                            <button class="color-option-btn" style="background: #117864;" data-hex="#117864" data-name="Forest Sage" aria-label="Forest Sage"></button>
+                            <button class="color-option-btn" style="background: #d35400;" data-hex="#d35400" data-name="Sunset Ginger" aria-label="Sunset Ginger"></button>
+                            <button class="color-option-btn" style="background: #1c2833;" data-hex="#1c2833" data-name="Midnight Charcoal" aria-label="Midnight Charcoal"></button>
+                        </div>
+                        <div class="selected-color-label">Color: <span id="colorNameDisplay">Bolly Purple</span></div>
+                    </div>
+
+                    <!-- Control 3: Pump Cap Finish -->
+                    <div class="control-group">
+                        <label class="control-label">3. Dispenser Cap Finish</label>
+                        <div class="cap-options">
+                            <button class="cap-option-btn active" data-cap="matte-black" data-cap-color="#151515" data-roughness="0.8" data-metalness="0.1">Matte Black</button>
+                            <button class="cap-option-btn" data-cap-color="#ffffff" data-cap="glossy-white" data-roughness="0.1" data-metalness="0.1">Glossy White</button>
+                            <button class="cap-option-btn" data-cap-color="#d4af37" data-cap="metallic-gold" data-roughness="0.2" data-metalness="0.9">Metallic Gold</button>
+                        </div>
+                    </div>
+
+                    <!-- Control 4: Personalized Label Text -->
+                    <div class="control-group">
+                        <label class="control-label" for="customLabelInput">4. Personalize Your Label (Max 12 Chars)</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="customLabelInput" placeholder="Enter your name" maxlength="12" value="BOLLY">
+                        </div>
+                        <p class="input-helper">Your name will be screen-printed onto the front of the bottle.</p>
+                    </div>
+
+                    <!-- Checkout Summary -->
+                    <div class="customizer-checkout">
+                        <div class="checkout-price-row">
+                            <span class="price-label">Your Custom Formula:</span>
+                            <span class="price-val" id="formulaPrice">₹2,499.00</span>
+                        </div>
+                        <button class="add-to-cart-btn" id="addToCartBtn">
+                            <span>ADD TO BAG</span>
+                            <svg class="bag-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3.5: Signature Gift Sets Section -->
+        <section class="giftsets-section" id="giftsets">
+            <div class="section-header">
+                <span class="section-subtitle">EXCLUSIVE BUNDLES</span>
+                <h2 class="section-title">Signature Gift Sets</h2>
+            </div>
+            
+            <div class="giftsets-container">
+                <div class="giftsets-grid">
+                    <!-- Kit 1 -->
+                    <div class="gift-card reveal-element">
+                        <div class="gift-image-wrapper">
+                            <div class="gift-box-visual" style="background: linear-gradient(135deg, #7452e2, #d4f84c);">🎁</div>
+                            <span class="gift-badge">BEST SELLER</span>
+                        </div>
+                        <div class="gift-info">
+                            <div class="gift-rating">★★★★★ <span class="rating-num">(48)</span></div>
+                            <h3 class="gift-title">Bolly Essentials Trio</h3>
+                            <p class="gift-desc">A premium double pack of Clarify & Hydrate shampoos paired with our signature bamboo scalp massaging brush.</p>
+                            <div class="gift-footer-row">
+                                <span class="gift-price">₹3,999.00</span>
+                                <button class="gift-add-btn" data-kit="essentials-trio" data-price="3999">Add To Bag</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kit 2 -->
+                    <div class="gift-card reveal-element">
+                        <div class="gift-image-wrapper">
+                            <div class="gift-box-visual" style="background: linear-gradient(135deg, #117864, #bcdb35);">🎁</div>
+                            <span class="gift-badge">SCALP DETOX</span>
+                        </div>
+                        <div class="gift-info">
+                            <div class="gift-rating">★★★★★ <span class="rating-num">(32)</span></div>
+                            <h3 class="gift-title">Scalp Wellness Detox Kit</h3>
+                            <p class="gift-desc">The ultimate deep cleaning package including Clarify Shampoo, Tea Tree Scalp Scrub, and our Aloe Vera Nourishing Conditioner.</p>
+                            <div class="gift-footer-row">
+                                <span class="gift-price">₹4,899.00</span>
+                                <button class="gift-add-btn" data-kit="wellness-detox" data-price="4899">Add To Bag</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kit 3 -->
+                    <div class="gift-card reveal-element">
+                        <div class="gift-image-wrapper">
+                            <div class="gift-box-visual" style="background: linear-gradient(135deg, #d35400, #7452e2);">🎁</div>
+                            <span class="gift-badge">HYDRATION</span>
+                        </div>
+                        <div class="gift-info">
+                            <div class="gift-rating">★★★★★ <span class="rating-num">(29)</span></div>
+                            <h3 class="gift-title">Gloss Restore Bundle</h3>
+                            <p class="gift-desc">Infuse deep shine with a custom Repair Shampoo, a rich cold-pressed Moroccan Argan hair mask, and scalp repair tonic.</p>
+                            <div class="gift-footer-row">
+                                <span class="gift-price">₹4,299.00</span>
+                                <button class="gift-add-btn" data-kit="gloss-restore" data-price="4299">Add To Bag</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Benefits Showcase (Floating/Scroll triggers) -->
+        <section class="benefits-section">
+            <div class="benefits-grid">
+                <div class="benefit-item reveal-element">
+                    <div class="benefit-number">01</div>
+                    <h3 class="benefit-title">Dandruff Free</h3>
+                    <p class="benefit-text">Clinically tested formula eliminates visible flakes from the very first wash, restoring balance to the scalp.</p>
+                </div>
+                <div class="benefit-item reveal-element">
+                    <div class="benefit-number">02</div>
+                    <h3 class="benefit-title">24h Hydration</h3>
+                    <p class="benefit-text">Lock in scalp moisture with cold-pressed oils that deliver essential nutrients and vitamins to the hair shaft.</p>
+                </div>
+                <div class="benefit-item reveal-element">
+                    <div class="benefit-number">03</div>
+                    <h3 class="benefit-title">100% Vegan</h3>
+                    <p class="benefit-text">Cruelty-free, gluten-free, sulfate-free, and formulated without synthetic silicones, parabens, or artificial colors.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Customer Reviews (Interactive Carousel) -->
+        <section class="reviews-section" id="reviews">
+            <div class="section-header">
+                <span class="section-subtitle">COMMUNITY VOICE</span>
+                <h2 class="section-title">Loved by Thousands</h2>
+            </div>
+
+            <div class="reviews-carousel-wrapper">
+                <div class="reviews-carousel" id="reviewsCarousel">
+                    <!-- Review 1 -->
+                    <div class="review-slide active">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Honestly, the best shampoo I have ever used. My scalp irritation completely cleared up in a week, and the 3D custom bottle looks incredibly aesthetic in my bathroom!"</p>
+                        <div class="review-author">
+                            <span class="author-name">Sophia Martinez</span>
+                            <span class="author-verify">Verified Buyer</span>
+                        </div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="review-slide">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"The customization is amazing. I ordered the Forest Sage color with 'CLARIFY' formula and my name printed on the label. It makes hair washing feel like a luxury ritual!"</p>
+                        <div class="review-author">
+                            <span class="author-name">Marcus Vance</span>
+                            <span class="author-verify">Verified Buyer</span>
+                        </div>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="review-slide">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Outstanding results for oily scalp. I love that it is completely sulfate-free and relies on natural Tea Tree oil. Highly recommend customizing yours!"</p>
+                        <div class="review-author">
+                            <span class="author-name">Elena Rostova</span>
+                            <span class="author-verify">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carousel Dots -->
+                <div class="carousel-dots" id="carouselDots">
+                    <button class="dot active" data-index="0" aria-label="Go to Slide 1"></button>
+                    <button class="dot" data-index="1" aria-label="Go to Slide 2"></button>
+                    <button class="dot" data-index="2" aria-label="Go to Slide 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5.5: Contact Us Section -->
+        <section class="contact-section" id="contact">
+            <div class="section-header">
+                <span class="section-subtitle">CONNECT WITH US</span>
+                <h2 class="section-title">Get in Touch</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-grid">
+                    <!-- Left: Interactive Form -->
+                    <div class="contact-form-wrapper reveal-element">
+                        <h3>Send us a Message</h3>
+                        <form class="contact-form" id="contactUsForm" onsubmit="event.preventDefault(); alert('Message sent successfully. We will get back to you shortly.'); this.reset();">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cName">Your Name</label>
+                                    <input type="text" id="cName" placeholder="Enter your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cEmail">Your Email</label>
+                                    <input type="email" id="cEmail" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cSubject">Subject</label>
+                                <input type="text" id="cSubject" placeholder="How can we help?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cMessage">Message</label>
+                                <textarea id="cMessage" placeholder="Type your message here..." rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="contact-submit-btn">SEND MESSAGE</button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Developer Information Card -->
+                    <div class="contact-info-card reveal-element">
+                        <div class="dev-header">
+                            <div class="dev-avatar">AY</div>
+                            <div>
+                                <h4 class="dev-title">Developer & Support</h4>
+                                <p class="dev-name">Amit Yadav</p>
+                            </div>
+                        </div>
+                        <p class="dev-bio">
+                            Hello! I am a professional full-stack developer specializing in creating high-fidelity, interactive, and responsive web applications with WebGL / Three.js and premium UI/UX layouts. Feel free to contact me for direct support or inquiries.
+                        </p>
+                        
+                        <div class="dev-contact-details">
+                            <a href="tel:7206787699" class="contact-detail-item">
+                                <span class="contact-icon-label">📞 Call:</span>
+                                <span class="contact-value">+91 72067 87699</span>
+                            </a>
+                            <a href="mailto:amityadav7206787698@gmail.com" class="contact-detail-item">
+                                <span class="contact-icon-label">✉️ Email:</span>
+                                <span class="contact-value">amityadav7206787698@gmail.com</span>
+                            </a>
+                        </div>
+                        
+                        <div class="dev-footer-stamp">
+                            <span>Available for Freelance & Custom Work</span>
+                            <span class="active-badge"><span class="badge-dot"></span> Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: FAQ Accordion -->
+        <section class="faq-section" id="faq">
+            <div class="section-header">
+                <span class="section-subtitle">HAVE QUESTIONS?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-accordion">
+                <!-- Item 1 -->
+                <div class="faq-item reveal-element">
+                    <button class="faq-question">
+                        <span>How does the 3D dynamic customizer work?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our customizer generates your print label in real-time. We use vector-aligned HTML5 Canvas to map your selected bottle color, cap type, and personalized lettering onto a mathematical 3D rendering of the bottle. Once you hit order, the exact combination goes directly into production.</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="faq-item reveal-element">
+                    <button class="faq-question">
+                        <span>Are the shampoo formulas sulfate and paraben-free?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, 100%! All formulas (Clarify, Volumize, Hydrate, Repair) are free from sulfates, parabens, synthetic silicones, gluten, and phthalates. We use mild plant-derived surfactants that create a rich lather without stripping natural oils.</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="faq-item reveal-element">
+                    <button class="faq-question">
+                        <span>How long does customized shipping take?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Because each bottle is custom-tinted and screen-printed with your personalized name, please allow 2-3 business days for formulation and printing, followed by standard shipping times of 3-5 days. Tracking information will be emailed to you immediately.</p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="faq-item reveal-element">
+                    <button class="faq-question">
+                        <span>Can I return my custom formula if it's not a fit?</span>
+                        <span class="faq-icon"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We want you to love your hair! If your custom formula isn't performing up to your expectations, we offer our 30-day "Scalp Satisfaction Guarantee." Just reach out to our team, and we will formulate a replacement batch for you completely free of charge.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Bag</h3>
+            <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close Shopping Cart">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Cart Items List Container -->
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Empty Cart Message (default state) -->
+            <div class="cart-empty-message" id="cartEmptyMessage">
+                <div class="empty-icon">🛒</div>
+                <p>Your bag is empty.</p>
+                <a href="#customizer" class="empty-shop-btn" id="cartShopNowBtn">Formulate Your Blend</a>
+            </div>
+            
+            <!-- Cart items will be loaded dynamically here -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="cart-drawer-footer" id="cartDrawerFooter">
+            <div class="cart-subtotal-row">
+                <span>Subtotal</span>
+                <span class="cart-subtotal-val" id="cartSubtotal">₹0.00</span>
+            </div>
+            <p class="cart-shipping-note">Taxes and shipping calculated at checkout.</p>
+            <button class="checkout-btn" id="checkoutBtn">PROCEED TO SECURE CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Premium Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Branding Block -->
+                <div class="footer-brand-block">
+                    <!-- Graphical SVG Logo in Footer -->
+                    <a href="#" class="footer-logo-wrapper" aria-label="Bolly Home">
+                        <svg class="logo-svg" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M25 10C25 10 37 24 37 32C37 38.6274 31.6274 44 25 44C18.3726 44 13 38.6274 13 32C13 24 25 10 25 10Z" fill="#7452e2"/>
+                            <path d="M25 24C25 24 30 30 30 34C30 36.7614 27.7614 39 25 39C22.2386 39 20 36.7614 20 34C20 30 25 24 25 24Z" fill="#d4f84c"/>
+                            <text x="48" y="37" font-family="'Outfit', sans-serif" font-weight="900" font-size="32" font-style="italic" fill="#ffffff" letter-spacing="-1.5">bolly</text>
+                        </svg>
+                    </a>
+                    <p class="footer-about-text">
+                        Creating modern, premium, plant-powered hair treatments customized specifically for your scalp goals. Made with integrity in California.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="TikTok">TK</a>
+                        <a href="#" aria-label="Pinterest">PI</a>
+                        <a href="#" aria-label="YouTube">YT</a>
+                    </div>
+                </div>
+
+                <!-- Link Column 1 -->
+                <div class="footer-links-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#customizer">Customizer Studio</a></li>
+                        <li><a href="#ingredients">Ingredients Complex</a></li>
+                        <li><a href="#shampoo">Clarify Shampoo</a></li>
+                        <li><a href="#giftsets">Signature Gift Sets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Link Column 2 -->
+                <div class="footer-links-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#contact">Contact Developer</a></li>
+                        <li><a href="#faq">Track My Order</a></li>
+                        <li><a href="#faq">Shipping & Returns</a></li>
+                        <li><a href="#faq">Satisfaction Guarantee</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Form Block -->
+                <div class="footer-newsletter-col">
+                    <h4>Join the Club</h4>
+                    <p>Subscribe to receive hair care wellness updates, exclusive formulas, and 15% off your first purchase.</p>
+                    <form class="newsletter-form" id="newsletterForm" onsubmit="event.preventDefault(); alert('Thank you for subscribing! Check your inbox.'); this.reset();">
+                        <input type="email" placeholder="Your email address" required aria-label="Email for newsletter subscription">
+                        <button type="submit" aria-label="Submit newsletter form">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 bolly LLC. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Accessibility Statement</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="three-model.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
